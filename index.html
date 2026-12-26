@@ -14,7 +14,6 @@ button{border:1px solid var(--line);background:#263750;color:#fff;border-radius:
 .team.leader{border-color:var(--accent);box-shadow:0 0 0 1px #f4c54255,0 14px 36px #0005}
 .crest{width:104px;height:104px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
 .crest img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 8px #0005)}
-.team[data-team="benfica"] .crest img{width:96%;height:96%}
 .name{font-size:1.2rem;font-weight:900}.score{font-size:3.6rem;line-height:1.1;font-weight:950;margin:12px 0 16px;font-variant-numeric:tabular-nums}
 .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.controls button{padding:12px 4px;font-size:1.05rem}.plus{background:#126344;border-color:#238b63}.minus{background:#71313a;border-color:#a34a55}
 .rank{color:var(--accent);font-size:.78rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
@@ -26,13 +25,14 @@ body.display .toolbar,body.display .controls,body.display .footer .hint{display:
 <header class="top"><div class="eyebrow">Placar de adeptos</div><h1>Batalha dos Três Grandes</h1><p class="sub">Acompanha os pontos em direto durante a LIVE!</p></header>
 <div class="toolbar"><button id="undo">↶ Anular última alteração</button><button id="reset">Repor pontuação</button><button id="display">⛶ Modo ecrã</button></div>
 <section id="teams" aria-label="Classificação dos clubes">
-<article class="team" data-team="porto"><div class="crest"><img src="https://files.app.fcporto.pt/website/static/images/small_logo.svg" alt="Emblema do FC Porto"></div><div class="rank"></div><div class="name">FC Porto</div><div class="score" aria-live="polite">0</div><div class="controls"><button class="minus" data-delta="-1">−1</button><button class="plus" data-delta="1">+1</button><button class="plus" data-delta="2">+2</button></div></article>
-<article class="team" data-team="benfica"><div class="crest"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblema%20Benfica%201908%20(Sem%20fundo).png" alt="Emblema do SL Benfica"></div><div class="rank"></div><div class="name">SL Benfica</div><div class="score" aria-live="polite">0</div><div class="controls"><button class="minus" data-delta="-1">−1</button><button class="plus" data-delta="1">+1</button><button class="plus" data-delta="2">+2</button></div></article>
-<article class="team" data-team="sporting"><div class="crest"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sporting%20Clube%20de%20Portugal%202026%20cut.png" alt="Emblema do Sporting CP"></div><div class="rank"></div><div class="name">Sporting CP</div><div class="score" aria-live="polite">0</div><div class="controls"><button class="minus" data-delta="-1">−1</button><button class="plus" data-delta="1">+1</button><button class="plus" data-delta="2">+2</button></div></article>
+<article class="team" data-team="porto"><div class="crest"><img data-logo="porto" alt="Emblema do FC Porto"></div><div class="rank"></div><div class="name">FC Porto</div><div class="score" aria-live="polite">0</div><div class="controls"><button class="minus" data-delta="-1">−1</button><button class="plus" data-delta="1">+1</button><button class="plus" data-delta="2">+2</button></div></article>
+<article class="team" data-team="benfica"><div class="crest"><img data-logo="benfica" alt="Emblema do SL Benfica"></div><div class="rank"></div><div class="name">SL Benfica</div><div class="score" aria-live="polite">0</div><div class="controls"><button class="minus" data-delta="-1">−1</button><button class="plus" data-delta="1">+1</button><button class="plus" data-delta="2">+2</button></div></article>
+<article class="team" data-team="sporting"><div class="crest"><img data-logo="sporting" alt="Emblema do Sporting CP"></div><div class="rank"></div><div class="name">Sporting CP</div><div class="score" aria-live="polite">0</div><div class="controls"><button class="minus" data-delta="-1">−1</button><button class="plus" data-delta="1">+1</button><button class="plus" data-delta="2">+2</button></div></article>
 </section>
 <p class="footer">As pontuações ficam guardadas automaticamente neste dispositivo.<br><span class="hint">Dica: usa “Modo ecrã” para mostrar o placar durante a transmissão.</span></p>
 </main>
 <script>
+(()=>{document.querySelectorAll('img[data-logo]').forEach(async img=>{try{const name=img.dataset.logo;const response=await fetch('assets/'+name+'.b64');if(!response.ok)throw new Error('Logo indisponível');const encoded=(await response.text()).trim();img.src='data:image/webp;base64,'+encoded}catch(e){img.alt+=' (imagem indisponível)'}})})();
 (()=>{const key='batalha-tres-grandes-v1';const names=['porto','benfica','sporting'];let scores={porto:0,benfica:0,sporting:0},history=[];
 try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&names.every(n=>Number.isFinite(saved[n])))scores=saved}catch(e){}
 const root=document.getElementById('teams');
